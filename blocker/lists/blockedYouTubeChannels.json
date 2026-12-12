@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "paths": [
+        "/@asmontv"
+      ],
+      "name": "Asmongold TV"
+    },
+    {
+      "paths": [],
+      "name": "Asmongold Clips ja Asmongold TV"
+    },
+    {
+      "paths": [
+        "/@asmongoldclips"
+      ],
+      "name": "Asmongold Clips"
+    },
+    {
+      "paths": [
+        "/@mrbossftw"
+      ],
+      "name": "MrBossFTW"
+    }
+  ]
+}
