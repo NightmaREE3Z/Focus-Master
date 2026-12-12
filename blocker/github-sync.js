@@ -27,7 +27,7 @@ const REQUIRED_DATA_COLLECTION = Object.freeze(['authenticationInfo', 'browsingA
 export const SYNC_PROFILES = Object.freeze({
   haukkis: Object.freeze({
     id: 'haukkis', label: 'Haukkis', termsFile: 'blockedTerms.csv',
-    emails: Object.freeze(['xanaronnosucks@gmail.com', 'ripxanaronnov6@gmail.com', 'xanaronnosucksvm@gmail.com'])
+    emails: Object.freeze(['xanaronnosucks@gmail.com', 'ripxanaronnov6@gmail.com', 'xanaronnosucksvm@gmail.com', 'haukkisx3d@gmail.com', 'haukkisfx@gmail.com'])
   }),
   tapsa: Object.freeze({
     id: 'tapsa', label: 'Tapsa', termsFile: 'blockedTermsDad.csv',
@@ -39,7 +39,9 @@ const PAT_RECOVERY_ALLOWED_EMAILS = Object.freeze([
   'tapsa.hauki@gmail.com',
   'xanaronnosucks@gmail.com',
   'ripxanaronnov6@gmail.com',
-  'xanaronnosucksvm@gmail.com'
+  'xanaronnosucksvm@gmail.com',
+  'haukkisx3d@gmail.com',
+  'haukkisfx@gmail.com'
 ]);
 
 export const GITHUB_SYNC_TARGET = Object.freeze({
