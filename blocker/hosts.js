@@ -42,6 +42,58 @@ function normalizeHost(value) {
   return String(value || '').trim().toLowerCase().replace(/^\.+|\.+$/g, '');
 }
 
+// Chrome desktop: host-only supplemental exemptions. Firefox: hard host denies.
+const allowedSites = new Set([
+  'xvideos.com',
+  'redtube.com',
+  'alastonsuomi.com',
+  'bunkr.cr',
+  'balbums.st',
+  'thumbzilla.com',
+  'youporn.com',
+  'pornhub.com',
+  'sieni.us',
+  'sieni.es',
+  'fastvid.xyz',
+  'namethatporn.com',
+  'nudography.com',
+  'redgifs.com',
+  'dailywrestling.cc',
+]);
+
+// Use the extension origin, not the presence of the browser API: Chrome can
+// expose both namespaces. Firefox desktop and Android both use moz-extension:.
+function permitsSupplementalAllowlist() {
+  try {
+    const ua = String(globalThis.navigator?.userAgent || '');
+    return browser.runtime.getURL('').startsWith('chrome-extension://') &&
+      !/Firefox|FxiOS|Android/i.test(ua);
+  } catch {
+    return false;
+  }
+}
+
+export function getSupplementalAllowedSites() {
+  return permitsSupplementalAllowlist() ? [...allowedSites] : [];
+}
+
+export function getPlatformBlockedSites() {
+  return permitsSupplementalAllowlist() ? [] : [...allowedSites];
+}
+
+function matchAllowlistedHostname(hostname) {
+  if (!hostname || typeof hostname !== 'string') return '';
+  const normalizedHostname = normalizeHost(hostname);
+  for (const domain of allowedSites) {
+    if (normalizedHostname === domain || normalizedHostname.endsWith(`.${domain}`)) return domain;
+  }
+  return '';
+}
+
+function isAllowlistedHostname(hostname) {
+  return permitsSupplementalAllowlist() && Boolean(matchAllowlistedHostname(hostname));
+}
+
 function isIPAddress(value) {
   return /^(?:\d{1,3}\.){3}\d{1,3}$/.test(value) || value.includes(':');
 }
@@ -288,6 +340,12 @@ async function parseCandidateHost(urlValue) {
 export async function findHardBlockedHost(urlValue) {
   const host = await parseCandidateHost(urlValue);
   if (!host) return '';
+  // Outside desktop Chromium, these domains must not escape via scoped paths,
+  // Trusted Sites, an unavailable remote feed, or a stale hosts cache.
+  if (!permitsSupplementalAllowlist()) {
+    const platformBlockedHost = matchAllowlistedHostname(host);
+    if (platformBlockedHost) return platformBlockedHost;
+  }
   const { hard } = await ensureHosts();
   return findHostInSorted(host, hard);
 }
@@ -297,7 +355,7 @@ export async function findHardBlockedHost(urlValue) {
 export async function findBlockedHost(urlValue) {
   if (isCompletelyExcludedUrl(urlValue)) return '';
   const host = await parseCandidateHost(urlValue);
-  if (!host) return '';
+  if (!host || isAllowlistedHostname(host)) return '';
   const { supplemental } = await ensureHosts();
   return findHostInSorted(host, supplemental);
 }
