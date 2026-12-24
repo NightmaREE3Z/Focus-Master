@@ -28,6 +28,12 @@
         "/@zaccoxtv"
       ],
       "name": "ZacCoxTV"
+    },
+    {
+      "paths": [
+        "/@psverkkomedia"
+      ],
+      "name": "Suomen Uutiset - Perussuomalaiset"
     }
   ]
 }
