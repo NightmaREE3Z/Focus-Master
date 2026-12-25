@@ -59,6 +59,8 @@ const allowedSites = new Set([
   'nudography.com',
   'redgifs.com',
   'dailywrestling.cc',
+  'pullpush.io',
+  'search.pullpush.io',
 ]);
 
 // Use the extension origin, not the presence of the browser API: Chrome can

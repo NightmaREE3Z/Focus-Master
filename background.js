@@ -141,8 +141,6 @@ const HARD_CODED_LINKS = Object.freeze(
   "tiktok.com/karabr",
   "upskirt.tv",
   "celeb.gate.cc",
-  "pullpush.io",
-  "search.pullpush.io",
   "search.yahoo.com",
   "duckduckgo.com",
   "celebgate.cc",
