@@ -134,6 +134,8 @@ const HARD_CODED_LINKS = Object.freeze(
   "jiujau.blogspot.fi",
   "multicorewareinc.com",
   "gemini.google.com",
+  "redveal.com",
+  "rosint.dev",
   "user/3ws1lu2bwli971gvhv28yemrm",
   "instagram.com/taijamaarit",
   "instagram.com/emiliaaq96",
